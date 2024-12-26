@@ -89,12 +89,12 @@ This blocks the scheduler and keeps the current task running.
 I've designed it especially for the <a href="https://github.com/svenbieg/Heap">heap</a>,
 but You can use it for every short operation.<br />
 <br />
-<img src="https://github.com/user-attachments/assets/df7f252a-9363-43ac-9c44-763ecacbee10" width="1000" />
+<img src="https://github.com/user-attachments/assets/df7f252a-9363-43ac-9c44-763ecacbee10" width="83%" />
 </p>
 
 <p>
 Using a ScopedLock would cause some extra task-switches.<br />
 <br />
-<img src="https://github.com/user-attachments/assets/90ddb25f-c689-4584-b723-9b17f875f8df" width="1200" />
+<img src="https://github.com/user-attachments/assets/90ddb25f-c689-4584-b723-9b17f875f8df" width="100%" />
 </p>
 <br />
