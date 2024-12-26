@@ -1,0 +1,1 @@
+Copyright 2024, Sven Bieg (svenbieg@web.de)
