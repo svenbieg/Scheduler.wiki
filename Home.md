@@ -15,11 +15,9 @@ DispatchedQueue::Enter();
 return 0;
 }
 
-MainTask::Dispatch(OnComplete); // Procedure
-MainTask::Dispatch(this, &Example::OnComplete); // Member-procedure
-MainTask::Dispatch(this, [this, param](){ OnComplete(param); } // Lambda
-
-VOID Task::ThrowIfMain();
+DispatchedQueue::Append(OnComplete); // Procedure
+DispatchedQueue::Append(this, &Example::OnComplete); // Member-procedure
+DispatchedQueue::Append(this, [this, param](){ OnComplete(param); } // Lambda
 ```
 <br />
 
