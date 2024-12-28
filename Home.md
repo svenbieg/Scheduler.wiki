@@ -41,7 +41,9 @@ auto task=Task::Create(TaskProc);
 task->Then(this, [this, task]()
     {
     if(Failed(task->GetStatus())
-        ...
+        return;
+    auto result=task->Result.As<String>();
+    ...
     });
 ```
 <br />
