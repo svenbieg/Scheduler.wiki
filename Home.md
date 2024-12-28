@@ -17,7 +17,8 @@ return 0;
 
 DispatchedQueue::Append(OnComplete); // Procedure
 DispatchedQueue::Append(this, &Example::OnComplete); // Member-procedure
-DispatchedQueue::Append(this, [this, param](){ OnComplete(param); } // Lambda
+DispatchedQueue::Append(this, [this, param](){ OnComplete(param); } // Member-function
+DispatchedQueue::Append(nullptr, [param](){ OnComplete(param); } // Static function
 ```
 <br />
 
@@ -31,10 +32,10 @@ You can create a task with a procedure, a member-procedure or a lambda.
 </p>
 
 ```cpp
-Task::Create(TaskProc); // Static procedure
-Task::Create(this, &Application::TaskProc); // Member-procedure
-Task::Create(this, [this, param](){ TaskFunc(param); }); // Member-function
-Task::Create(nullptr, [param](){ StaticFunc(param); }); // Static function
+Task::Create(DoTask); // Static procedure
+Task::Create(this, &Application::DoTask); // Member-procedure
+Task::Create(this, [this, param](){ DoTask(param); }); // Member-function
+Task::Create(nullptr, [param](){ DoTask(param); }); // Static function
 
 auto task=Task::Create(TaskProc);
 task->Then(this, [this, task]()
