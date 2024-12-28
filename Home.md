@@ -31,9 +31,10 @@ You can create a task with a procedure, a member-procedure or a lambda.
 </p>
 
 ```cpp
-Task::Create(TaskProc); // Procedure
+Task::Create(TaskProc); // Static procedure
 Task::Create(this, &Application::TaskProc); // Member-procedure
-Task::Create(this, [this, param](){ TaskProc(param); }); // Lambda
+Task::Create(this, [this, param](){ TaskFunc(param); }); // Member-function
+Task::Create(nullptr, [param](){ StaticFunc(param); }); // Static function
 
 auto task=Task::Create(TaskProc);
 task->Then(this, [this, task]()
