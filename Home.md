@@ -52,7 +52,7 @@ task->Then(this, [this, task]()
 
 <p>
 The CriticalSection keeps other cores in a spin-loop when held by a SpinLock.<br />
-
+It has a DataSyncBarrier on entry, and a DataStoreBarrier on exit.<br />
 > [!IMPORTANT]
 > Interrupts are kept disabled, You should only use it for atomic operations.<br />
 
