@@ -55,7 +55,7 @@ The CriticalSection keeps other cores in a spin-loop when held by a SpinLock.<br
 It has a DataSyncBarrier on entry, and a DataStoreBarrier on exit.<br />
 
 > [!IMPORTANT]
-> Interrupts are kept disabled, You should only use it for simple operations.<br />
+> Interrupts are kept disabled, You should only use it for simple operations like linked lists.<br />
 
 <br />
 <img src="https://github.com/user-attachments/assets/2998f74b-ae62-4ae1-b451-eab04d56edfb" width="600" />
