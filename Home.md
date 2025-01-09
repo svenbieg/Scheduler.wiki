@@ -37,7 +37,7 @@ Task::Create(this, &Application::DoTask); // Member-procedure
 Task::Create(this, [this, param](){ DoTask(param); }); // Member-function
 Task::Create(nullptr, [param](){ DoTask(param); }); // Static function
 
-auto task=Task::Create(TaskProc);
+auto task=Task::Create(TaskProc, "my_task", 2048);
 task->Then(this, [this, task]()
     {
     if(Failed(task->GetStatus())
