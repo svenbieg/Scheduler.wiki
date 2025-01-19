@@ -77,7 +77,7 @@ For read-only operations You can use a SharedLock, the ScopedLock gives You excl
 <p>
 The Signal is used to synchronize tasks. You can wait for a Signal until another task or an interrupt service routine triggers it.<br />
 <br />
-<img src="https://github.com/user-attachments/assets/de0eb58c-6369-41d5-a87b-0330accae246" width="600" />
+<img src="https://github.com/user-attachments/assets/9c7c973d-ae12-419a-9f99-f1172e1dfabc" width="600" />
 </p>
 <br />
 
