@@ -68,7 +68,7 @@ It has a DataSyncBarrier on entry, and a DataStoreBarrier on exit.<br />
 The Mutex causes other tasks to be suspended. There are different locks for different use-cases.<br />
 For read-only operations You can use a SharedLock, the ScopedLock gives You exclusive access.<br />
 <br />
-<img src="https://github.com/user-attachments/assets/a0f2ef3b-7e38-49ed-9aa8-3bc8016661f5" width="1000" />
+<img src="https://github.com/user-attachments/assets/f0d2b61b-be2d-4a60-aa09-d90a6f93a3a7" width="1000" />
 </p>
 <br />
 
@@ -77,7 +77,7 @@ For read-only operations You can use a SharedLock, the ScopedLock gives You excl
 <p>
 The Signal is used to synchronize tasks. You can wait for a Signal until another task or an interrupt service routine triggers it.<br />
 <br />
-<img src="https://github.com/user-attachments/assets/9c7c973d-ae12-419a-9f99-f1172e1dfabc" width="600" />
+<img src="https://github.com/user-attachments/assets/5838bbbf-76d9-48bc-8841-db61826ba6c8" width="600" />
 </p>
 <br />
 
