@@ -43,7 +43,7 @@ task->Then(this, [this, task]() // Dispatch to main-task
     if(Failed(task->GetStatus())
         return;
     auto result=task->Result.As<String>();
-    Console::Print(result); // Exception
+    Console::Print(result);
     });
 ```
 <br />
