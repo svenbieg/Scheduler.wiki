@@ -122,7 +122,7 @@ while(!task->Cancelled)
     {
     SpinLock lock(m_CriticalSection);
     SIZE_T available=m_RingBuffer.Available();
-    while(!available)
+    if(!available)
         {
         if(!m_Signal.Wait(lock)) // Unlock while waiting
             throw BufferOverrunException();
