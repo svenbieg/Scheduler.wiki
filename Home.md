@@ -133,7 +133,7 @@ while(!task->Cancelled)
     lock.Lock(); // Lock while consuming
     m_RingBuffer.Consume(data->Begin(), available);
     lock.Unlock(); // Unlock while dispatching
-    DataReceived(this, data); // Trigger Event
+    DispatchedQueue::Append(this, [this, data](){ DataReceived(this, data); }); // Trigger Event
     }
 }
 ```
