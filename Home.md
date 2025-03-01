@@ -124,16 +124,16 @@ while(!task->Cancelled)
     SIZE_T available=m_RingBuffer.Available();
     if(!available)
         {
-        if(!m_Signal.Wait(lock)) // Unlock while waiting
+        if(!m_Signal.Wait(lock)) // Unlocked while waiting
             throw BufferOverrunException();
         available=m_RingBuffer.Available();
         }
-    lock.Unlock(); // Unlock while on the heap
+    lock.Unlock(); // Unlocked while on the heap
     auto data=Datagram::Create(available);
-    lock.Lock(); // Lock while consuming
+    lock.Lock(); // Locked while consuming
     m_RingBuffer.Consume(data->Begin(), available);
-    lock.Unlock(); // Unlock while dispatching
-    DispatchedQueue::Append(this, [this, data](){ DataReceived(this, data); }); // Trigger Event
+    lock.Unlock(); // Unlocked while dispatching
+    DispatchedQueue::Append(this, [this, data](){ DataReceived(this, data); }); // Event on main-task
     }
 }
 ```
