@@ -66,18 +66,9 @@ It has a DataSyncBarrier on entry, and a DataStoreBarrier on exit.<br />
 
 <p>
 The Mutex causes other tasks to be suspended. There are different locks for different use-cases.<br />
-For read-only operations You can use a SharedLock, the ScopedLock gives You exclusive access.<br />
+For read-only operations You can use a ReadLock, the WriteLock gives You exclusive access.<br />
 <br />
-<img src="https://github.com/user-attachments/assets/f0d2b61b-be2d-4a60-aa09-d90a6f93a3a7" width="1000" />
-</p>
-<br />
-
-<h2>Signal</h2>
-
-<p>
-The Signal is used to synchronize tasks. You can wait for a Signal until another task or an interrupt service routine triggers it.<br />
-<br />
-<img src="https://github.com/user-attachments/assets/5b64d63f-5b5c-47f7-ab47-a5cd4ad1f555" width="600" />
+<img src="https://github.com/user-attachments/assets/99416e4b-202c-4025-8b3f-bac292c0644b" width="1000" />
 
 </p>
 <br />
@@ -102,5 +93,50 @@ Using a ScopedLock would cause some extra task-switches.<br />
 <br />
 
 <img src="https://github.com/user-attachments/assets/6fba3824-a858-4785-bc35-8ebea0f78208" width="100%" />
+</p>
+<br />
+
+<h2>Signal</h2>
+
+<p>
+The Signal is used to synchronize tasks. You can wait for a Signal until another task or an interrupt service routine triggers it.<br />
+<br />
+<img src="https://github.com/user-attachments/assets/5b64d63f-5b5c-47f7-ab47-a5cd4ad1f555" width="600" />
+<br />
+<br />
+Here is an example how to store data from a device on the heap:<br />
+
+```cpp
+VOID Device::HandleInterrupt()
+{
+// Your code
+SpinLock lock(m_CriticalSection);
+SIZE_T written=m_RingBuffer.Append(...); // Buffer-overrun?
+m_Signal.Trigger(written!=available); // Cancel
+}
+
+VOID Device::ServiceTask()
+{
+auto task=Task::Get();
+while(!task->Cancelled)
+    {
+    SpinLock lock(m_CriticalSection);
+    SIZE_T available=0;
+    while(!available)
+        {
+        if(!m_Signal.Wait(lock)) // Unlock while waiting
+            throw BufferOverrunException();
+        available=m_RingBuffer.Available();
+        }
+    lock.Unlock(); // Unlock while on the heap
+    auto data=Datagram::Create(available);
+    lock.Lock(); // Lock while consuming
+    m_RingBuffer.Consume(data->Begin(), available);
+    lock.Unlock(); // Unlock while dispatching
+    DataReceived(this, data); // Trigger Event
+    }
+}
+```
+
 </p>
 <br />
