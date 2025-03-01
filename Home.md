@@ -121,7 +121,7 @@ auto task=Task::Get();
 while(!task->Cancelled)
     {
     SpinLock lock(m_CriticalSection);
-    SIZE_T available=0;
+    SIZE_T available=m_RingBuffer.Available();
     while(!available)
         {
         if(!m_Signal.Wait(lock)) // Unlock while waiting
