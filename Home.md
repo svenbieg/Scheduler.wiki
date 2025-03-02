@@ -125,7 +125,7 @@ while(!task->Cancelled)
     if(!available)
         {
         if(!m_Signal.Wait(lock)) // Unlocked while waiting
-            throw AbortException();
+            throw BufferOverrunException();
         available=m_RingBuffer.Available();
         }
     lock.Unlock(); // Unlocked while on the heap
