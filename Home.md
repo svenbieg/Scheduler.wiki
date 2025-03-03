@@ -89,7 +89,7 @@ but You can use it for every short operation.<br />
 </p>
 
 <p>
-Using a ScopedLock would cause some extra task-switches.<br />
+Using a WriteLock would cause some extra task-switches.<br />
 <br />
 
 <img src="https://github.com/user-attachments/assets/6fba3824-a858-4785-bc35-8ebea0f78208" width="100%" />
