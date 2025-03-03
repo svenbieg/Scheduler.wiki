@@ -118,6 +118,7 @@ m_Signal.Trigger(written!=available); // Cancelled
 VOID Device::ServiceTask()
 {
 auto task=Task::Get();
+task->Lock();
 while(!task->Cancelled)
     {
     SpinLock lock(m_CriticalSection);
