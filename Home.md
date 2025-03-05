@@ -38,7 +38,7 @@ Task::Create(this, [this, param](){ DoTask(param); }); // Member-function
 Task::Create(nullptr, [param](){ DoTask(param); }); // Static function
 
 auto task=Task::Create(DoTask, "my_task", 2048); // Task-name and stack-size
-task->Then(this, [this, task]() // Dispatch to main-task
+task->Then(this, [this, task]() // Dispatched to main-task
     {
     if(Failed(task->GetStatus())
         return;
