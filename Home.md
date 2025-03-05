@@ -77,7 +77,8 @@ For read-only operations You can use a ReadLock, the WriteLock gives You exclusi
 
 <p>
 You can raise the priority of a task on a function-level by locking it.<br />
-This blocks the scheduler and keeps the current task running.
+This blocks the scheduler and keeps the current task running.<br />
+The scheduler also prepends Your task when resumed.
 </p>
 
 <p>
