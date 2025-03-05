@@ -130,7 +130,7 @@ while(!task->Cancelled)
         {
         if(!m_Signal.Wait(lock)) // Unlocked while waiting
             throw BufferOverrunException();
-        if(!available)
+        if(!available) // Task cancelled
             throw AbortException();
         available=m_RingBuffer.Available();
         }
