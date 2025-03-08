@@ -130,9 +130,9 @@ while(!task->Cancelled)
         {
         if(!m_Signal.Wait(lock)) // Unlocked while waiting
             throw BufferOverrunException();
+        available=m_RingBuffer.Available();
         if(!available) // Task cancelled
             break;
-        available=m_RingBuffer.Available();
         }
     lock.Unlock(); // Unlocked while on the heap
     auto data=Datagram::Create(available);
