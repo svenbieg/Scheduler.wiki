@@ -76,12 +76,11 @@ For read-only operations You can use a ReadLock, the WriteLock gives You exclusi
 <h2>Dynamic Prioritization</h2>
 
 <p>
-You can raise the priority of a task on a function-level by locking it.<br />
-This blocks the scheduler and keeps the current task running.
+You can raise the priority of a task on a function-level with a TaskLock. This blocks the scheduler and keeps the current task running.
 </p>
 
 <p>
-I've designed this especially for the <a href="https://github.com/svenbieg/Heap">heap</a>,
+I've designed it especially for the <a href="https://github.com/svenbieg/Heap">heap</a>,
 but You can use it for every short operation.<br />
 <br />
 
