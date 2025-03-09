@@ -135,7 +135,7 @@ while(!task->Cancelled)
             break;
         }
     lock.Unlock(); // Unlocked while on the heap
-    auto data=Datagram::Create(available);
+    auto data=Buffer::Create(available);
     lock.Lock(); // Locked while consuming
     m_RingBuffer.Consume(data->Begin(), available);
     lock.Unlock(); // Unlocked while dispatching
