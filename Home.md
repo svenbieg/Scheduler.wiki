@@ -115,7 +115,7 @@ VOID Device::HandleInterrupt()
 // Your code
 SpinLock lock(m_CriticalSection);
 SIZE_T written=m_RingBuffer.Append(...); // Buffer-overrun?
-m_Signal.Trigger(written!=available); // Cancelled
+m_Signal.Trigger(written==available? Status::Success: Status::BufferOverrun); // Cancelled
 }
 
 VOID Device::ServiceTask()
@@ -129,10 +129,8 @@ while(!task->Cancelled)
     if(!available)
         {
         if(!m_Signal.Wait(lock)) // Unlocked while waiting
-            throw BufferOverrunException();
-        available=m_RingBuffer.Available();
-        if(!available) // Task cancelled
             break;
+        available=m_RingBuffer.Available();
         }
     lock.Unlock(); // Unlocked while on the heap
     auto data=Buffer::Create(available);
