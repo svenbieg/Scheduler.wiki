@@ -127,9 +127,9 @@ while(!task->Cancelled)
     SIZE_T available=m_RingBuffer.Available();
     if(!available)
         {
-        if(!m_Signal.Wait(lock)) // Unlocked while waiting
-            break;
-        available=m_RingBuffer.Available();
+        m_Signal.Wait(lock)) // Unlocked while waiting
+  
+      available=m_RingBuffer.Available();
         }
     lock.Unlock(); // Unlocked while on the heap
     auto data=Buffer::Create(available);
