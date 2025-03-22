@@ -121,9 +121,9 @@ VOID Device::ServiceTask()
 {
 auto task=Task::Get();
 task->Lock(); // Raising priority
+SpinLock lock(m_CriticalSection);
 while(!task->Cancelled)
     {
-    SpinLock lock(m_CriticalSection);
     SIZE_T available=m_RingBuffer.Available();
     if(!available)
         {
@@ -136,6 +136,7 @@ while(!task->Cancelled)
     m_RingBuffer.Consume(data->Begin(), available);
     lock.Unlock(); // Unlocked while dispatching
     DispatchedQueue::Append(this, [this, data](){ DataReceived(this, data); }); // Event on main-task
+    lock.Lock(); // Locked in next loop
     }
 }
 ```
