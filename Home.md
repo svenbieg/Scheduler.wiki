@@ -57,7 +57,7 @@ The CriticalSection keeps other cores in a spin-loop when held by a SpinLock.<br
 > Interrupts are kept disabled. You should only use it for simple operations like short linked lists.<br />
 
 <br />
-<img src="https://github.com/user-attachments/assets/c2bd5b44-665c-4131-a808-99744fe439f7" width="600" /><br />
+<img src="https://github.com/user-attachments/assets/3fa00ffe-ad6b-425a-bea0-75c4946a6731" width="600" /><br />
 </p>
 <br />
 
