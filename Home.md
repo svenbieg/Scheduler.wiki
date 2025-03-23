@@ -67,21 +67,24 @@ It has a DataSyncBarrier on entry, and a DataStoreBarrier on exit.<br />
 <p>
 The Mutex causes other tasks to be suspended. There are different locks for different use-cases.<br />
 For read-only operations You can use a ReadLock, the WriteLock gives You exclusive access.<br />
-<br />
-<img src="https://github.com/user-attachments/assets/99416e4b-202c-4025-8b3f-bac292c0644b" width="1000" />
 
+> [!NOTE]
+> You can't use a Mutex in an interrupt-service-routine, but a CriticalSection.
+<br />
+<img src="https://github.com/user-attachments/assets/99416e4b-202c-4025-8b3f-bac292c0644b" width="1000" /><br />
 </p>
 <br />
 
 <h2>Dynamic Prioritization</h2>
 
 <p>
-You can raise the priority of a task on a function-level with a TaskLock. This blocks the scheduler and keeps the current task running.
+You can raise the priority of a task on a function-level with a TaskLock.<br />
+The scheduler prepends Your locked task and keeps it running.<br />
 </p>
 
 <p>
 I've designed it especially for the <a href="https://github.com/svenbieg/Heap">heap</a>,
-but You can use it for every short operation.<br />
+but You can use it for every short operation and service-tasks.<br />
 <br />
 
 <img src="https://github.com/user-attachments/assets/31db6298-c985-4d3f-bbf0-87f6f80c6aa5" width="83%" />
@@ -90,11 +93,7 @@ but You can use it for every short operation.<br />
 <p>
 An unlocked task would cause some extra task-switches.<br />
 <br />
-
-<img src="https://github.com/user-attachments/assets/6fba3824-a858-4785-bc35-8ebea0f78208" width="100%" />
-<br />
-
-The scheduler also prepends Your locked task when suspending and resuming it.
+<img src="https://github.com/user-attachments/assets/6fba3824-a858-4785-bc35-8ebea0f78208" width="100%" /><br />
 </p>
 <br />
 
