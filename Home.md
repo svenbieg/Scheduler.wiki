@@ -52,15 +52,14 @@ task->Then(this, [this, task]() // Dispatched to main-task
 
 <p>
 The CriticalSection keeps other cores in a spin-loop when held by a SpinLock.<br />
-It has a DataSyncBarrier on entry, and a DataStoreBarrier on exit.<br />
 
 > [!IMPORTANT]
 > Interrupts are kept disabled. You should only use it for simple operations like short linked lists.<br />
 
 <br />
-<img src="https://github.com/user-attachments/assets/2998f74b-ae62-4ae1-b451-eab04d56edfb" width="600" />
+<img src="https://github.com/user-attachments/assets/c2bd5b44-665c-4131-a808-99744fe439f7" width="600" /><br />
 </p>
-<br /><br />
+<br />
 
 <h2>Mutex</h2>
 
