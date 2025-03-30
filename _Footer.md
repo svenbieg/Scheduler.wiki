@@ -1,1 +1,1 @@
-Copyright Sven Bieg 2025, all rights granted
+Copyright 2025, Sven Bieg (svenbieg@outlook.de)
