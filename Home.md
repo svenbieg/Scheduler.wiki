@@ -108,8 +108,11 @@ VOID Device::HandleInterrupt()
 {
 // Your code
 SpinLock lock(m_CriticalSection);
-SIZE_T written=m_RingBuffer.Append(...); // Buffer-overrun?
-m_Signal.Trigger(written==available? Status::Success: Status::BufferOverrun); // Cancelled
+SIZE_T written=m_RingBuffer.Append(...);
+Status status=Status::Success;
+if(written<available)
+    status=Status::BufferOverrun;
+m_Signal.Trigger(status);
 }
 
 VOID Device::ServiceTask()
