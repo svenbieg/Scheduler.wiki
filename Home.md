@@ -96,7 +96,7 @@ An unlocked task would cause some extra task-switches.<br />
 <h2>Signal</h2>
 
 <p>
-The Signal is used to synchronize tasks. You can wait for a Signal until another task or an interrupt service routine triggers it.<br />
+The Signal is used to synchronize tasks. You can wait for a Signal until another task or an interrupt-handler triggers it.<br />
 <br />
 <img src="https://github.com/user-attachments/assets/5b64d63f-5b5c-47f7-ab47-a5cd4ad1f555" width="600" />
 <br />
