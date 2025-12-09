@@ -54,7 +54,7 @@ task->Then(this, [this, task]() // Dispatched to main-task
 The CriticalSection keeps other cores in a spin-loop when held by a SpinLock.<br />
 
 > [!IMPORTANT]
-> Interrupts are kept disabled. You should only use it for simple operations like short linked lists.<br />
+> Interrupts are kept disabled. You should only use it in interrupt-handlers and service-tasks.<br />
 
 <br />
 <img src="https://github.com/user-attachments/assets/3fa00ffe-ad6b-425a-bea0-75c4946a6731" width="600" /><br />
