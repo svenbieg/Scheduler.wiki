@@ -68,7 +68,7 @@ The Mutex causes other tasks to be suspended. There are different locks for diff
 For read-only operations You can use a ReadLock, the WriteLock gives You exclusive access.<br />
 
 > [!NOTE]
-> You can't use a Mutex in an interrupt-service-routine, but a CriticalSection.
+> You can't use a Mutex in an interrupt-handler, but You can use a CriticalSection instead.
 <br />
 <img src="https://github.com/user-attachments/assets/99416e4b-202c-4025-8b3f-bac292c0644b" width="1000" /><br />
 </p>
