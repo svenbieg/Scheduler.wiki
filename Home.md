@@ -78,7 +78,7 @@ For read-only operations You can use a ReadLock, the WriteLock gives You exclusi
 
 <p>
 You can raise the priority of a task on a function-level with a CriticalMutex.<br />
-The scheduler prepends Your locked task and keeps it running.<br />
+The scheduler keeps Your task running for the time holding the lock.<br />
 </p>
 
 <p>
