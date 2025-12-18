@@ -90,9 +90,10 @@ but You can use it in every service-task.<br />
 <br />
 <img src="https://github.com/user-attachments/assets/31db6298-c985-4d3f-bbf0-87f6f80c6aa5" width="83%" /><br />
 <br />
-An unlocked task could be suspended and block a service-task.<br />
-<br />
-<img src="https://github.com/user-attachments/assets/6fba3824-a858-4785-bc35-8ebea0f78208" width="100%" /><br />
+
+> [!IMPORTANT]
+> An unlocked task could be suspended and block a service-task.
+
 </p>
 <br />
 
