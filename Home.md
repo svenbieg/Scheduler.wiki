@@ -121,7 +121,6 @@ m_Signal.Trigger(status);
 VOID Device::ServiceTask()
 {
 auto task=Task::Get();
-task->Lock(); // Raising priority
 SpinLock lock(m_CriticalSection);
 while(!task->Cancelled)
     {
