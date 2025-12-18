@@ -25,11 +25,14 @@ DispatchedQueue::Append(nullptr, [param](){ OnComplete(param); } // Static funct
 <h2>Task-Creation</h2>
 
 <p>
-You can create a task with a procedure, a member-procedure or a lambda.
+You can create a task with a procedure, a member-procedure or a lambda.<br />
+Service-tasks have high priortiy and are not suspended by the scheduler.
+</p>
+<br />
 
 > [!NOTE]
 > The new task is not run immediately, You can decide what to do when the task is done.
-</p>
+<br />
 
 ```cpp
 Task::Create(DoTask); // Static procedure
