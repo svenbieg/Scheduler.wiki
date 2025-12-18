@@ -86,11 +86,11 @@ The scheduler keeps Your task running for the time holding the lock.<br />
 
 <p>
 I've designed it especially for the <a href="https://github.com/svenbieg/Heap">heap</a>,
-but You can use it for every short operation.<br />
+but You can use it in every service-task.<br />
 <br />
 <img src="https://github.com/user-attachments/assets/31db6298-c985-4d3f-bbf0-87f6f80c6aa5" width="83%" /><br />
 <br />
-An unlocked task would cause some extra task-switches.<br />
+An unlocked task could be suspended and block a service-task.<br />
 <br />
 <img src="https://github.com/user-attachments/assets/6fba3824-a858-4785-bc35-8ebea0f78208" width="100%" /><br />
 </p>
