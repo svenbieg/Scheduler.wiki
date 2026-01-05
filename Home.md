@@ -59,7 +59,7 @@ The CriticalSection keeps other cores in a spin-loop when held by a SpinLock.<br
 > Interrupts are kept disabled, You should only use it in interrupt-handlers and service-tasks.<br />
 
 <br />
-<img src="https://github.com/user-attachments/assets/659ce983-5e1b-4731-bdf0-f664e43b44b5" width="600" /><br />
+<img src="https://github.com/user-attachments/assets/659ce983-5e1b-4731-bdf0-f664e43b44b5" width="50%" /><br />
 </p>
 <br />
 
@@ -72,7 +72,7 @@ For read-only operations You can use a ReadLock, the WriteLock gives You exclusi
 > [!NOTE]
 > You can't use a Mutex in an ISR and only hold one ReadLock at a time.
 <br />
-<img src="https://github.com/user-attachments/assets/aac4c603-c1ff-44bd-b748-1d8f40c77b36" width="80%" /><br />
+<img src="https://github.com/user-attachments/assets/aac4c603-c1ff-44bd-b748-1d8f40c77b36" width="100%" /><br />
 </p>
 <br />
 
@@ -83,7 +83,7 @@ You can raise the priority of a task on a function-level with a CriticalMutex.<b
 The scheduler keeps Your task running for the time holding the lock.<br />
 </p>
 
-<img src="https://github.com/user-attachments/assets/31db6298-c985-4d3f-bbf0-87f6f80c6aa5" width="83%" /><br />
+<img src="https://github.com/user-attachments/assets/31db6298-c985-4d3f-bbf0-87f6f80c6aa5" width="100%" /><br />
 
 <p>
 I've designed it especially for the <a href="https://github.com/svenbieg/Heap">heap</a>,
@@ -101,7 +101,7 @@ but You can use it for every resource accessed by a service-task.<br />
 <p>
 The Signal is used to synchronize tasks. You can wait for a Signal until another task or an interrupt-handler triggers it.<br />
 <br />
-<img src="https://github.com/user-attachments/assets/5b64d63f-5b5c-47f7-ab47-a5cd4ad1f555" width="600" />
+<img src="https://github.com/user-attachments/assets/5b64d63f-5b5c-47f7-ab47-a5cd4ad1f555" width="60%" />
 <br />
 <br />
 Here is an example how to store data from a device on the heap:<br />
