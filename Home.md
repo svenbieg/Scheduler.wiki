@@ -74,7 +74,7 @@ For read-only operations You can use a ReadLock, the WriteLock gives You exclusi
 <br />
 <img src="https://github.com/user-attachments/assets/aac4c603-c1ff-44bd-b748-1d8f40c77b36" width="100%" /><br />
 </p>
-<br />
+<br /><br />
 
 <h2>Dynamic Prioritization</h2>
 
