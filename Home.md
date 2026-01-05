@@ -8,11 +8,10 @@ For multi-tasking the main-task has to wait in a dispatched-loop.<br />
 </p>
 
 ```cpp
-INT Main()
+VOID Main()
 {
 // Your code
 DispatchedQueue::Enter();
-return 0;
 }
 
 DispatchedQueue::Append(OnComplete); // Procedure
