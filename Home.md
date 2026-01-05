@@ -60,7 +60,7 @@ The CriticalSection keeps other cores in a spin-loop when held by a SpinLock.<br
 > Interrupts are kept disabled. You should only use it in interrupt-handlers and service-tasks.<br />
 
 <br />
-<img src="https://github.com/user-attachments/assets/996700b3-14bf-4fae-a3bd-d23730da1223" width="600" /><br />
+<img src="https://github.com/user-attachments/assets/659ce983-5e1b-4731-bdf0-f664e43b44b5" width="600" /><br />
 </p>
 <br />
 
