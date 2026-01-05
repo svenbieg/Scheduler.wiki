@@ -56,7 +56,7 @@ task->Then(this, [this, task]() // Dispatched to main-task
 The CriticalSection keeps other cores in a spin-loop when held by a SpinLock.<br />
 
 > [!IMPORTANT]
-> Interrupts are kept disabled. You should only use it in interrupt-handlers and service-tasks.<br />
+> Interrupts are kept disabled, You should only use it in interrupt-handlers and service-tasks.<br />
 
 <br />
 <img src="https://github.com/user-attachments/assets/659ce983-5e1b-4731-bdf0-f664e43b44b5" width="600" /><br />
@@ -70,9 +70,9 @@ The Mutex causes other tasks to be suspended. There are different locks for diff
 For read-only operations You can use a ReadLock, the WriteLock gives You exclusive access.<br />
 
 > [!NOTE]
-> You can't use a Mutex in an interrupt-handler, but You can use a CriticalSection instead. Also, You can only hold one ReadLock at a time.
+> You can't use a Mutex in an ISR and only hold one ReadLock at a time.
 <br />
-<img src="https://github.com/user-attachments/assets/99416e4b-202c-4025-8b3f-bac292c0644b" width="1000" /><br />
+<img src="https://github.com/user-attachments/assets/aac4c603-c1ff-44bd-b748-1d8f40c77b36" width="80%" /><br />
 </p>
 <br />
 
