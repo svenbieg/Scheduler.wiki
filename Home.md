@@ -91,7 +91,7 @@ but You can use it for every resource accessed by a service-task.<br />
 <br />
 
 > [!IMPORTANT]
-> An unlocked task could be suspended and block a service-task.
+> A normal task could be suspended and block a service-task.
 
 </p>
 <br />
