@@ -59,7 +59,7 @@ The CriticalSection keeps other cores in a spin-loop when held by a SpinLock.<br
 > Interrupts are kept disabled, You should only use it in interrupt-handlers and service-tasks.<br />
 
 <br />
-<img src="https://github.com/user-attachments/assets/659ce983-5e1b-4731-bdf0-f664e43b44b5" width="60%" /><br />
+<img src="https://github.com/user-attachments/assets/659ce983-5e1b-4731-bdf0-f664e43b44b5" width="400" /><br />
 </p>
 <br />
 
@@ -101,7 +101,7 @@ but You can use it for every resource accessed by a service-task.<br />
 <p>
 The Signal is used to synchronize tasks. You can wait for a Signal until another task or an interrupt-handler triggers it.<br />
 <br />
-<img src="https://github.com/user-attachments/assets/5b64d63f-5b5c-47f7-ab47-a5cd4ad1f555" width="60%" />
+<img src="https://github.com/user-attachments/assets/5b64d63f-5b5c-47f7-ab47-a5cd4ad1f555" width="400" />
 <br />
 <br />
 Here is an example how to store data from a device on the heap:<br />
