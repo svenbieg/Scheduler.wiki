@@ -91,7 +91,7 @@ but You should use it for every resource accessed by a service-task.<br />
 <br />
 
 > [!IMPORTANT]
-> A normal task could be suspended and block a service-task.
+> A user-task could be suspended and block a service-task.
 
 </p>
 <br />
