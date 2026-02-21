@@ -72,7 +72,7 @@ For read-only operations You can use a ReadLock, the WriteLock gives You exclusi
 > [!NOTE]
 > You can't use a Mutex in an ISR and only hold one ReadLock at a time.
 <br />
-<img src="https://github.com/user-attachments/assets/aac4c603-c1ff-44bd-b748-1d8f40c77b36" width="100%" /><br />
+<img src="https://github.com/user-attachments/assets/aac4c603-c1ff-44bd-b748-1d8f40c77b36" width="800" /><br />
 </p>
 <br /><br />
 
@@ -83,7 +83,7 @@ You can raise the priority of a task on a function-level with a CriticalMutex.<b
 The scheduler keeps Your task running for the time holding the lock.<br />
 </p>
 
-<img src="https://github.com/user-attachments/assets/31db6298-c985-4d3f-bbf0-87f6f80c6aa5" width="100%" /><br />
+<img src="https://github.com/user-attachments/assets/71e6756f-f9c9-4639-bf95-48fc9099e7f5" width="1000" /><br />
 
 <p>
 I've designed it especially for the <a href="https://github.com/svenbieg/Heap">heap</a>,
@@ -104,7 +104,12 @@ The Signal is used to synchronize tasks. You can wait for a Signal until multipl
 <img src="https://github.com/user-attachments/assets/5b64d63f-5b5c-47f7-ab47-a5cd4ad1f555" width="500" />
 <br />
 <br />
+
+<h2>Example</h2>
+
+<p>
 Here is an example how to store data from a device on the <a href="https://github.com/svenbieg/Heap">heap</a>:<br />
+</p>
 
 ```cpp
 VOID Device::HandleInterrupt()
