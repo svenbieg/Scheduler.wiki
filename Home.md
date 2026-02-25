@@ -108,7 +108,7 @@ The Signal is used to synchronize tasks. You can wait for a Signal until multipl
 <h2>Example</h2>
 
 <p>
-Here is an example how to store data from a device on the <a href="https://github.com/svenbieg/Heap">heap</a>:<br />
+Here is an example how to store data from a device on the heap:<br />
 </p>
 
 ```cpp
