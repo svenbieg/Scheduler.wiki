@@ -72,7 +72,7 @@ For read-only operations You can use a ReadLock, the WriteLock gives You exclusi
 > [!NOTE]
 > You can't use a Mutex in an ISR and only hold one ReadLock at a time.
 <br />
-<img src="https://github.com/user-attachments/assets/aac4c603-c1ff-44bd-b748-1d8f40c77b36" width="800" /><br />
+<img src="https://github.com/user-attachments/assets/a5e7dd3b-1984-457e-a2ea-76c40ca5b676" width="800" /><br />
 </p>
 <br /><br />
 
