@@ -86,7 +86,7 @@ The scheduler keeps Your task running for the time holding the lock.<br />
 <img src="https://github.com/user-attachments/assets/71e6756f-f9c9-4639-bf95-48fc9099e7f5" width="1000" /><br />
 
 <p>
-I've designed it especially for the <a href="https://github.com/svenbieg/Heap">heap</a>,
+I've designed it especially for the <a href="https://github.com/svenbieg/Heap">Heap</a>,
 but You should use it for every resource accessed by a service-task.<br />
 <br />
 
