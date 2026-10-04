@@ -108,7 +108,7 @@ The Signal is used to synchronize tasks. You can wait for a Signal until multipl
 <h2>Example</h2>
 
 <p>
-Here is an example how to store data from a device on the heap:<br />
+Here is an example how You can store data from a device on the heap:<br />
 </p>
 
 ```cpp
@@ -117,10 +117,9 @@ VOID Device::HandleInterrupt()
 // Your code
 SpinLock lock(m_CriticalSection);
 SIZE_T written=m_RingBuffer.Append(...);
-Status status=Status::Success;
 if(written<available)
-    status=Status::BufferOverrun;
-m_Signal.Trigger(status);
+    m_Status=Status::BufferOverrun;
+m_Signal.Trigger();
 }
 
 VOID Device::ServiceTask()
@@ -129,6 +128,8 @@ auto task=Task::Get();
 SpinLock lock(m_CriticalSection);
 while(!task->Cancelled)
     {
+    if(StatusHelper::Failed(m_Status))
+        throw DeviceNotReadyException();
     SIZE_T available=m_RingBuffer.Available();
     if(!available)
         {
