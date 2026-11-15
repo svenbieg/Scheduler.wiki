@@ -124,12 +124,9 @@ m_Signal.Trigger();
 
 VOID Device::ServiceTask()
 {
-auto task=Task::Get();
 SpinLock lock(m_CriticalSection);
-while(!task->Cancelled)
+while(1)
     {
-    if(StatusHelper::Failed(m_Status))
-        throw DeviceNotReadyException();
     SIZE_T available=m_RingBuffer.Available();
     if(!available)
         {
